@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.17"
+    PostgrestVersion: "14.18"
   }
   public: {
     Tables: {
@@ -26,6 +26,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           case_name: string
           created_at?: string
@@ -57,6 +58,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           count?: number
           day: string
@@ -81,6 +83,7 @@ export type Database = {
           occurred_at: string
           session_id: string
         }
+        ComputedFields: never
         Insert: {
           actor_user_id: string
           case_id: string
@@ -121,16 +124,17 @@ export type Database = {
           action: string
           actor_user_id: string | null
           case_id: string
-          changed_fields: Json
+          changed_fields: NonNullable<Json>
           id: string
           occurred_at: string
           session_id: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_user_id?: string | null
           case_id: string
-          changed_fields?: Json
+          changed_fields?: NonNullable<Json>
           id?: string
           occurred_at?: string
           session_id: string
@@ -139,7 +143,7 @@ export type Database = {
           action?: string
           actor_user_id?: string | null
           case_id?: string
-          changed_fields?: Json
+          changed_fields?: NonNullable<Json>
           id?: string
           occurred_at?: string
           session_id?: string
@@ -165,7 +169,7 @@ export type Database = {
         Row: {
           audio_mime: string | null
           audio_path: string | null
-          bookmarks: Json
+          bookmarks: NonNullable<Json>
           case_id: string
           created_at: string
           duration_seconds: number
@@ -175,14 +179,15 @@ export type Database = {
           notes: string | null
           started_at: string
           title: string
-          transcript: Json
+          transcript: NonNullable<Json>
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           audio_mime?: string | null
           audio_path?: string | null
-          bookmarks?: Json
+          bookmarks?: NonNullable<Json>
           case_id: string
           created_at?: string
           duration_seconds?: number
@@ -192,14 +197,14 @@ export type Database = {
           notes?: string | null
           started_at?: string
           title?: string
-          transcript?: Json
+          transcript?: NonNullable<Json>
           updated_at?: string
           user_id: string
         }
         Update: {
           audio_mime?: string | null
           audio_path?: string | null
-          bookmarks?: Json
+          bookmarks?: NonNullable<Json>
           case_id?: string
           created_at?: string
           duration_seconds?: number
@@ -209,7 +214,7 @@ export type Database = {
           notes?: string | null
           started_at?: string
           title?: string
-          transcript?: Json
+          transcript?: NonNullable<Json>
           updated_at?: string
           user_id?: string
         }
