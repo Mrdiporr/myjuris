@@ -131,7 +131,7 @@ export const logExport = createServerFn({ method: "POST" })
         kind: data.kind,
         filename: data.filename,
       } as never);
-    if (error) throw new Error(error.message);
+    if (error) throw new Error("Could not record this export. Please try again.");
     return { ok: true as const };
   });
 
